@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realita Finansial V2 - Aesthetic</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #34d399 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+        }
+
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .blur-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Decorative Background Circles -->
+    <div class="blur-circle bg-emerald-500 top-[-100px] left-[-100px]"></div>
+    <div class="blur-circle bg-blue-500 bottom-[-100px] right-[-100px]"></div>
+
+    <div id="app" class="p-4 md:p-8 max-w-7xl mx-auto hidden">
+        
+        <!-- --- INTRO SCREEN --- -->
+        <div id="intro-screen" class="flex flex-col items-center justify-center min-h-[90vh] animate-fade-in">
+            <div class="glass p-10 md:p-16 rounded-[2.5rem] shadow-2xl text-center max-w-3xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 opacity-10">
+                    <i class="fa-solid fa-coins text-9xl"></i>
+                </div>
+                
+                <div class="bg-emerald-500/10 w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-8 border border-emerald-500/20">
+                    <i class="fa-solid fa-vault text-emerald-400 text-5xl"></i>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">
+                    Realita <span class="gradient-text">Finansial</span>
+                </h1>
+                
+                <p class="text-slate-400 text-lg md:text-xl mb-10 leading-relaxed">
+                    Hadapi simulasi hidup penuh pilihan. Kelola gaji, hindari jebakan gaya hidup, dan raih kebebasan finansial sebelum pensiun dini.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <p class="text-xs uppercase font-bold text-emerald-400 mb-1">Target</p>
+                        <p class="text-lg font-bold">100 Juta</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <p class="text-xs uppercase font-bold text-blue-400 mb-1">Waktu</p>
+                        <p class="text-lg font-bold">60 Bulan</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <p class="text-xs uppercase font-bold text-rose-400 mb-1">Limit Hutang</p>
+                        <p class="text-lg font-bold">50 Juta</p>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="btn-gradient px-10 py-5 rounded-2xl text-white font-bold text-xl transition-all flex items-center mx-auto">
+                    Mulai Perjalanan <i class="fa-solid fa-arrow-right ml-3"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- --- GAME SCREEN --- -->
+        <div id="game-screen" class="hidden animate-fade-in">
+            <!-- Header Nav -->
+            <nav class="flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
+                <div class="flex items-center gap-4">
+                    <div class="bg-emerald-500 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-wallet text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold">Realita <span class="text-emerald-400">Finansial</span></h2>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-bold px-2 py-0.5 bg-slate-800 text-slate-400 rounded-full border border-slate-700">VERSION 2.1</span>
+                            <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-calendar-day mr-1"></i> Bulan <span id="display-month">1</span> / 60</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass px-8 py-4 rounded-[2rem] border-white/5 flex items-center gap-6 w-full md:w-auto">
+                    <div>
+                        <p class="text-[10px] uppercase font-bold text-slate-500 tracking-widest">Kekayaan Bersih</p>
+                        <p id="display-net-worth" class="text-3xl font-black text-white">Rp 0</p>
+                    </div>
+                    <div class="h-10 w-[1px] bg-white/10 hidden sm:block"></div>
+                    <div class="hidden sm:block">
+                        <p class="text-[10px] uppercase font-bold text-slate-500 tracking-widest">Progress Target</p>
+                        <div class="w-32 bg-slate-800 h-2 rounded-full mt-1 overflow-hidden">
+                            <div id="net-worth-bar" class="bg-emerald-500 h-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Financial Dashboard -->
+                <div class="lg:col-span-8 space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Card 1: Liquid Cash -->
+                        <div class="glass p-6 rounded-[2rem] stat-card relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-all"></div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="bg-emerald-500/20 p-3 rounded-2xl text-emerald-400 border border-emerald-500/20">
+                                    <i class="fa-solid fa-money-bill-wave text-2xl"></i>
+                                </div>
+                                <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-3 py-1 rounded-full border border-emerald-500/20">KAS AKTIF</span>
+                            </div>
+                            <p class="text-slate-400 text-sm font-medium mb-1">Uang Tunai</p>
+                            <p id="display-cash" class="text-3xl font-bold">Rp 0</p>
+                            <div class="mt-6 grid grid-cols-2 gap-2 text-[11px] font-bold">
+                                <div class="bg-slate-800/50 p-2 rounded-xl text-emerald-400 flex flex-col">
+                                    <span class="text-slate-500 mb-0.5">INCOME</span>
+                                    <span>+ Rp 8.0J</span>
+                                </div>
+                                <div class="bg-slate-800/50 p-2 rounded-xl text-rose-400 flex flex-col">
+                                    <span class="text-slate-500 mb-0.5">SPENDING</span>
+                                    <span>- Rp 5.0J</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Savings -->
+                        <div class="glass p-6 rounded-[2rem] stat-card relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-all"></div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="bg-blue-500/20 p-3 rounded-2xl text-blue-400 border border-blue-500/20">
+                                    <i class="fa-solid fa-piggy-bank text-2xl"></i>
+                                </div>
+                                <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-500/20">RISIKO RENDAH</span>
+                            </div>
+                            <p class="text-slate-400 text-sm font-medium mb-1">Tabungan Bank</p>
+                            <p id="display-savings" class="text-3xl font-bold">Rp 0</p>
+                            <p class="mt-4 text-[10px] text-slate-500 flex items-center">
+                                <i class="fa-solid fa-circle-info mr-2"></i> Bunga stabil 0.3% / bulan
+                            </p>
+                        </div>
+
+                        <!-- Card 3: Investments -->
+                        <div class="glass p-6 rounded-[2rem] stat-card relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-24 h-24 bg-purple-500/5 rounded-full blur-2xl group-hover:bg-purple-500/10 transition-all"></div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="bg-purple-500/20 p-3 rounded-2xl text-purple-400 border border-purple-500/20">
+                                    <i class="fa-solid fa-chart-line text-2xl"></i>
+                                </div>
+                                <span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-3 py-1 rounded-full border border-purple-500/20">RISIKO TINGGI</span>
+                            </div>
+                            <p class="text-slate-400 text-sm font-medium mb-1">Portofolio Investasi</p>
+                            <p id="display-investments" class="text-3xl font-bold">Rp 0</p>
+                            <p class="mt-4 text-[10px] text-slate-500 flex items-center">
+                                <i class="fa-solid fa-bolt mr-2"></i> Potensi profit hingga +5% / bulan
+                            </p>
+                        </div>
+
+                        <!-- Card 4: Debt -->
+                        <div id="debt-card" class="glass p-6 rounded-[2rem] stat-card border-rose-500/20 relative overflow-hidden group">
+                            <div class="absolute -right-4 -top-4 w-24 h-24 bg-rose-500/5 rounded-full blur-2xl group-hover:bg-rose-500/10 transition-all"></div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="bg-rose-500/20 p-3 rounded-2xl text-rose-400 border border-rose-500/20">
+                                    <i class="fa-solid fa-credit-card text-2xl"></i>
+                                </div>
+                                <span class="bg-rose-500/10 text-rose-400 text-[10px] font-bold px-3 py-1 rounded-full border border-rose-500/20">KEWAJIBAN</span>
+                            </div>
+                            <p class="text-slate-400 text-sm font-medium mb-1">Total Hutang</p>
+                            <p id="display-debt" class="text-3xl font-bold text-rose-400">Rp 0</p>
+                            <p class="mt-4 text-[10px] text-rose-500/70 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i> Bunga kartu kredit 3% / bulan
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Action Control Center -->
+                    <div class="glass p-8 rounded-[2.5rem] border-white/5">
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="text-xl font-bold flex items-center">
+                                <span class="w-2 h-8 bg-blue-500 rounded-full mr-4"></span>
+                                Terminal Transaksi
+                            </h3>
+                            <div class="text-xs text-slate-500 font-bold uppercase tracking-widest">Manajemen Aset</div>
+                        </div>
+
+                        <div class="bg-slate-900/50 p-6 rounded-3xl border border-white/5 mb-8">
+                            <label class="text-[10px] uppercase font-black text-slate-500 mb-3 block tracking-widest">Input Nominal (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold">Rp</span>
+                                <input 
+                                    type="number" 
+                                    id="transfer-amount"
+                                    placeholder="0"
+                                    class="w-full bg-slate-950 border border-white/10 rounded-2xl p-5 pl-12 text-2xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all placeholder:text-slate-800"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <button onclick="executeTransfer('cash', 'savings')" class="p-4 bg-white/5 hover:bg-blue-500/20 border border-white/5 hover:border-blue-500/40 rounded-2xl text-sm font-bold transition-all flex flex-col items-center gap-2 group">
+                                <i class="fa-solid fa-arrow-down-to-bracket text-blue-400 group-hover:scale-110 transition"></i>
+                                Simpan ke Tabungan
+                            </button>
+                            <button onclick="executeTransfer('cash', 'investments')" class="p-4 bg-white/5 hover:bg-purple-500/20 border border-white/5 hover:border-purple-500/40 rounded-2xl text-sm font-bold transition-all flex flex-col items-center gap-2 group">
+                                <i class="fa-solid fa-arrow-up-right-dots text-purple-400 group-hover:scale-110 transition"></i>
+                                Beli Investasi
+                            </button>
+                            <button onclick="executeTransfer('savings', 'cash')" class="p-4 bg-white/5 hover:bg-slate-700 border border-white/5 rounded-2xl text-sm font-bold transition-all flex flex-col items-center gap-2 group">
+                                <i class="fa-solid fa-hand-holding-dollar text-slate-400 group-hover:scale-110 transition"></i>
+                                Tarik Tabungan
+                            </button>
+                            <button onclick="executeTransfer('investments', 'cash')" class="p-4 bg-white/5 hover:bg-slate-700 border border-white/5 rounded-2xl text-sm font-bold transition-all flex flex-col items-center gap-2 group">
+                                <i class="fa-solid fa-sack-dollar text-slate-400 group-hover:scale-110 transition"></i>
+                                Jual Investasi
+                            </button>
+                            <button onclick="executeTransfer('cash', 'debt')" class="col-span-2 p-4 bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/20 rounded-2xl text-sm font-bold transition-all flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-check-double"></i>
+                                Lunasi Hutang Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Log & Progress -->
+                <div class="lg:col-span-4 flex flex-col gap-8">
+                    <button id="btn-next-month" onclick="handleNextMonth()" class="btn-gradient w-full py-7 rounded-[2rem] font-black text-xl text-white shadow-xl shadow-blue-500/20 flex items-center justify-center gap-4">
+                        BULAN BERIKUTNYA <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <!-- Events Slot -->
+                    <div id="event-container"></div>
+
+                    <!-- Journal -->
+                    <div class="glass rounded-[2.5rem] flex-1 flex flex-col overflow-hidden border-white/5">
+                        <div class="p-6 border-b border-white/5 bg-white/5 flex items-center justify-between">
+                            <h3 class="font-bold text-sm flex items-center uppercase tracking-widest text-slate-400">
+                                <i class="fa-solid fa-receipt mr-3 text-emerald-400"></i> Jurnal Keuangan
+                            </h3>
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        </div>
+                        <div id="log-container" class="p-6 overflow-y-auto flex-1 space-y-4 max-h-[500px]">
+                            <!-- Log entries -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- GAME OVER SCREEN --- -->
+        <div id="game-over-screen" class="hidden min-h-[90vh] flex items-center justify-center animate-fade-in">
+            <div class="glass p-12 md:p-20 rounded-[3rem] text-center max-w-2xl border-white/10 shadow-3xl">
+                <div id="game-over-content"></div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10 mb-10">
+                    <div class="bg-slate-950/50 p-6 rounded-3xl border border-white/5">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Aset Akhir</p>
+                        <p id="end-assets" class="text-2xl font-black text-emerald-400">Rp 0</p>
+                    </div>
+                    <div class="bg-slate-950/50 p-6 rounded-3xl border border-white/5">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Utang Akhir</p>
+                        <p id="end-debt" class="text-2xl font-black text-rose-400">Rp 0</p>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="px-10 py-5 bg-
